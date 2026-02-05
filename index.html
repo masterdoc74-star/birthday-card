@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nusaiba</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(180deg,#ff9a9e,#fad0c4);
+    font-family: 'Segoe UI', sans-serif;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    width:90%;
+    max-width:380px;
+    background:#fff;
+    border-radius:25px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    z-index:2;
+}
+
+h1{
+    color:#ff4081;
+    margin-bottom:5px;
+}
+
+.name{
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+/* 🖼️ Photo Placeholder */
+.photo{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#eee;
+    margin:10px auto;
+    overflow:hidden;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* 🎂 Cake */
+.cake{
+    margin:15px auto;
+    width:160px;
+    position:relative;
+    cursor:pointer;
+}
+
+.cake-cream{
+    height:18px;
+    background:#fff;
+    border-radius:12px 12px 0 0;
+}
+
+.cake-body{
+    height:70px;
+    background:#ffb347;
+    border-radius:0 0 12px 12px;
+}
+
+.candle{
+    width:10px;
+    height:30px;
+    background:#ff5252;
+    position:absolute;
+    top:-30px;
+    border-radius:3px;
+}
+
+.flame{
+    width:8px;
+    height:12px;
+    background:gold;
+    border-radius:50%;
+    position:absolute;
+    top:-12px;
+    left:1px;
+    animation:flicker .3s infinite alternate;
+    box-shadow:0 0 12px gold;
+}
+
+p{
+    color:#555;
+    font-size:15px;
+}
+
+/* 🎈 Balloons */
+.balloon{
+    position:absolute;
+    bottom:-120px;
+    width:40px;
+    height:55px;
+    border-radius:50%;
+    animation:float linear infinite;
+}
+
+.balloon::after{
+    content:'';
+    width:2px;
+    height:40px;
+    background:#555;
+    position:absolute;
+    left:50%;
+    top:55px;
+}
+
+/* 🎆 Fireworks */
+.firework{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:gold;
+    border-radius:50%;
+    animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    to{
+        transform:translate(var(--x),var(--y));
+        opacity:0;
+    }
+}
+
+@keyframes float{
+    to{transform:translateY(-120vh);}
+}
+
+@keyframes flicker{
+    to{transform:scale(1.3);}
+}
+</style>
+</head>
+<body>
+
+<!-- 🎵 Birthday Music -->
+<audio autoplay loop>
+    <source src="https://www.soundjay.com/human/sounds/happy-birthday-song-01.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>🎉 Happy Birthday 🎉</h1>
+    <div class="name">Nusaiba Alam Nidhi</div>
+
+    <!-- 🖼️ Add Photo Later -->
+    <div class="photo">
+        <!-- Replace src later -->
+        <!-- <img src="nusaiba.jpg"> -->
+    </div>
+
+    <div class="cake" onclick="blowCandles()">
+        <div class="cake-cream"></div>
+        <div class="cake-body"></div>
+
+        <div class="candle" style="left:35px"><div class="flame"></div></div>
+        <div class="candle" style="left:75px"><div class="flame"></div></div>
+        <div class="candle" style="left:115px"><div class="flame"></div></div>
+    </div>
+
+    <p>Tap the cake & make a wish ✨</p>
+    <p>— With Love 💖</p>
+</div>
+
+<script>
+/* 🎈 Balloons */
+const colors=['#ff5252','#ffca28','#66bb6a','#42a5f5','#ab47bc'];
+for(let i=0;i<15;i++){
+    const b=document.createElement('div');
+    b.className='balloon';
+    b.style.left=Math.random()*100+'vw';
+    b.style.background=colors[Math.floor(Math.random()*colors.length)];
+    b.style.animationDuration=(5+Math.random()*5)+'s';
+    document.body.appendChild(b);
+}
+
+/* 🕯️ Blow candles */
+function blowCandles(){
+    document.querySelectorAll('.flame').forEach(f=>f.remove());
+    fireworks();
+}
+
+/* 🎆 Fireworks */
+function fireworks(){
+    for(let i=0;i<25;i++){
+        const f=document.createElement('div');
+        f.className='firework';
+        f.style.left='50vw';
+        f.style.top='40vh';
+        f.style.setProperty('--x',(Math.random()*300-150)+'px');
+        f.style.setProperty('--y',(Math.random()*300-150)+'px');
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
